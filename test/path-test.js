@@ -34,6 +34,22 @@ it("path.closePath() does nothing if the path is empty", () => {
   assertPathEqual(p, "");
 });
 
+it("path.closePath() returns to the start of a subpath opened by arc()", () => {
+  const p = path();
+  p.arc(0, 0, 10, 0, Math.PI / 2);
+  p.closePath();
+  p.arc(20, 0, 2, 0, 0);
+  assertPathEqual(p, "M10,0A10,10,0,0,1,0,10ZL22,0");
+});
+
+it("path.closePath() returns to the start of a subpath opened by arcTo()", () => {
+  const p = path();
+  p.arcTo(10, 10, 10, 20, 5);
+  p.closePath();
+  p.arcTo(20, 10, 20, 20, 0);
+  assertPathEqual(p, "M10,10ZL20,10");
+});
+
 it("path.lineTo(x, y) appends an L command", () => {
   const p = path(); p.moveTo(150, 50);
   assertPathEqual(p, "M150,50");

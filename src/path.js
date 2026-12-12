@@ -81,7 +81,7 @@ export class Path {
 
     // Is this path empty? Move to (x1,y1).
     if (this._x1 === null) {
-      this._append`M${this._x1 = x1},${this._y1 = y1}`;
+      this._append`M${this._x0 = this._x1 = x1},${this._y0 = this._y1 = y1}`;
     }
 
     // Or, is (x1,y1) coincident with (x0,y0)? Do nothing.
@@ -129,7 +129,7 @@ export class Path {
 
     // Is this path empty? Move to (x0,y0).
     if (this._x1 === null) {
-      this._append`M${x0},${y0}`;
+      this._append`M${this._x0 = this._x1 = x0},${this._y0 = this._y1 = y0}`;
     }
 
     // Or, is (x0,y0) not coincident with the previous point? Line to (x0,y0).
