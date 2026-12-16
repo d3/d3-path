@@ -77,7 +77,8 @@ export class Path {
         y21 = y2 - y1,
         x01 = x0 - x1,
         y01 = y0 - y1,
-        l01_2 = x01 * x01 + y01 * y01;
+        l01_2 = x01 * x01 + y01 * y01,
+        cross = y01 * x21 - y21 * x01;
 
     // Is this path empty? Move to (x1,y1).
     if (this._x1 === null) {
@@ -90,19 +91,18 @@ export class Path {
     // Or, are (x0,y0), (x1,y1) and (x2,y2) collinear?
     // Equivalently, is (x1,y1) coincident with (x2,y2)?
     // Or, is the radius zero? Line to (x1,y1).
-    else if (!(Math.abs(y01 * x21 - y21 * x01) > epsilon) || !r) {
+    else if (!(Math.abs(cross) > epsilon) || !r) {
       this._append`L${this._x1 = x1},${this._y1 = y1}`;
     }
 
     // Otherwise, draw an arc!
     else {
-      let x20 = x2 - x0,
-          y20 = y2 - y0,
-          l21_2 = x21 * x21 + y21 * y21,
-          l20_2 = x20 * x20 + y20 * y20,
-          l21 = Math.sqrt(l21_2),
+      // Use the half-angle identity that adds like-signed terms to avoid
+      // cancellation for both nearly straight and nearly reversed turns.
+      let l21 = Math.sqrt(x21 * x21 + y21 * y21),
           l01 = Math.sqrt(l01_2),
-          l = r * Math.tan((pi - Math.acos((l21_2 + l01_2 - l20_2) / (2 * l21 * l01))) / 2),
+          dot = x01 * x21 + y01 * y21,
+          l = r * (dot > 0 ? (l01 * l21 + dot) / Math.abs(cross) : Math.abs(cross) / (l01 * l21 - dot)),
           t01 = l / l01,
           t21 = l / l21;
 
@@ -111,7 +111,7 @@ export class Path {
         this._append`L${x1 + t01 * x01},${y1 + t01 * y01}`;
       }
 
-      this._append`A${r},${r},0,0,${+(y01 * x20 > x01 * y20)},${this._x1 = x1 + t21 * x21},${this._y1 = y1 + t21 * y21}`;
+      this._append`A${r},${r},0,0,${+(cross > 0)},${this._x1 = x1 + t21 * x21},${this._y1 = y1 + t21 * y21}`;
     }
   }
   arc(x, y, r, a0, a1, ccw) {
