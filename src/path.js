@@ -155,7 +155,7 @@ export class Path {
       const y1 = y + r * Math.sin(a1);
       if (da >= pi && this._equal(x0, y0, x1, y1)) {
         da /= 2;
-        let a00 = a0 + da;
+        let a00 = ccw ? a0 - da : a0 + da;
         this._append`A${r},${r},0,${+(da >= pi)},${cw},${x + r * Math.cos(a00)},${y + r * Math.sin(a00)}`;
       }
       this._append`A${r},${r},0,${+(da >= pi)},${cw},${this._x1 = x1},${this._y1 = y1}`;
