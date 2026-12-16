@@ -273,6 +273,16 @@ it("path.arcTo(x1, y1, x2, y2, radius) appends an L command if the radius is zer
   assertPathEqual(p, "M270,182L270,39");
 });
 
+it("path.arcTo preserves the tangent points of a nearly straight turn", () => {
+  const p = path(); p.moveTo(-100, 0); p.arcTo(0, 0, 0.9, 1e-7, 90);
+  assertPathEqual(p, "M-100,0L-0.000005,0A90,90,0,0,1,0.000005,0");
+});
+
+it("path.arcTo preserves the tangent points of a nearly reversed turn", () => {
+  const p = path(); p.moveTo(-100, 0); p.arcTo(0, 0, -0.9, -1e-7, 1e-6);
+  assertPathEqual(p, "M-100,0L-18,0A0.000001,0.000001,0,0,0,-18,-0.000002");
+});
+
 it("path.arcTo(x1, y1, x2, y2, radius) appends L and A commands if the arc does not start at the current point", () => {
   const p1 = path(); p1.moveTo(270, 182), p1.arcTo(270, 39, 163, 100, 53);
   assertPathEqual(p1, "M270,182L270,130.222686A53,53,0,0,0,190.750991,84.179342");
