@@ -74,6 +74,18 @@ it("pathRound.arc(x, y, r, a0, a1, true) draws two arcs for near-circular arcs w
   assert.strictEqual(p + "", precision(p0 + "", 1));
 });
 
+it.each([0.02, 0.02 - 2 * Math.PI])("pathRound.arc places the anticlockwise split point at end angle %s", (a1) => {
+  const p = pathRound(0);
+  p.arc(32, 32.55, 20, 0, a1, true);
+  assert.strictEqual(p + "", "M52,33A20,20,0,0,0,12,32A20,20,0,0,0,52,33");
+});
+
+it("pathRound.arc places the split point on the clockwise sweep", () => {
+  const p = pathRound(0);
+  p.arc(32, 32.45, 20, 0, 2 * Math.PI - 0.02);
+  assert.strictEqual(p + "", "M52,32A20,20,0,0,1,12,33A20,20,0,0,1,52,32");
+});
+
 it("pathRound.arcTo(x1, y1, x2, y2, r) limits the precision", () => {
   const p0 = path(), p = pathRound(1);
   p0.arcTo(10.0001, 10.0001, 123.456, 456.789, 12345.6789);
