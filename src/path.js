@@ -134,7 +134,7 @@ export class Path {
 
     // Or, is (x0,y0) not coincident with the previous point? Line to (x0,y0).
     else if (Math.abs(this._x1 - x0) > epsilon || Math.abs(this._y1 - y0) > epsilon) {
-      this._append`L${x0},${y0}`;
+      this._append`L${this._x1 = x0},${this._y1 = y0}`;
     }
 
     // Is this arc empty? We’re done.
