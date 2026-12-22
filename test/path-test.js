@@ -72,6 +72,22 @@ it("path.arc(x, y, radius, startAngle, endAngle) may append only an L command if
   assertPathEqual(p, "M0,0L100,100");
 });
 
+it("path.arc() updates the current point after a line to a zero-radius arc", () => {
+  const p = path();
+  p.moveTo(0, 0);
+  p.arc(100, 100, 0, 0, Math.PI / 2);
+  p.arcTo(0, 0, -100, -100, 10);
+  assertPathEqual(p, "M0,0L100,100L0,0");
+});
+
+it("path.arc() updates the current point after a line to a zero-angle arc", () => {
+  const p = path();
+  p.moveTo(0, 0);
+  p.arc(50, 100, 50, 0, 0);
+  p.arcTo(100, 100, 200, 100, 10);
+  assertPathEqual(p, "M0,0L100,100");
+});
+
 it("path.arc(x, y, radius, startAngle, endAngle) may append only an M command if the angle is zero", () => {
   const p = path(); p.arc(100, 100, 0, 0, 0);
   assertPathEqual(p, "M100,100");
