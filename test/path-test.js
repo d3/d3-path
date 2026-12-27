@@ -268,6 +268,13 @@ it("path.arcTo(x1, y1, x2, y2, radius) appends an L command if ⟨x1,y1⟩ and �
   assertPathEqual(p, "M100,50L101,51");
 });
 
+it("path.arcTo treats a short segment as distinct from a coincident point", () => {
+  const p = path();
+  p.moveTo(0, 0);
+  p.arcTo(0.0005, 0, 0.0005, 1, 0.0002);
+  assertPathEqual(p, "M0,0L0.0003,0A0.0002,0.0002,0,0,1,0.0005,0.0002");
+});
+
 it("path.arcTo(x1, y1, x2, y2, radius) appends an L command if the radius is zero", () => {
   const p = path(); p.moveTo(270, 182), p.arcTo(270, 39, 163, 100, 0);
   assertPathEqual(p, "M270,182L270,39");
