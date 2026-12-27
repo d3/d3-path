@@ -10,6 +10,11 @@ function append(strings) {
   }
 }
 
+function round(value, k) {
+  const scaled = value * k;
+  return Number.isFinite(scaled) ? Math.round(scaled) / k : value;
+}
+
 function appendRound(digits) {
   let d = Math.floor(digits);
   if (!(d >= 0)) throw new Error(`invalid digits: ${digits}`);
@@ -18,7 +23,7 @@ function appendRound(digits) {
   return function(strings) {
     this._ += strings[0];
     for (let i = 1, n = strings.length; i < n; ++i) {
-      this._ += Math.round(arguments[i] * k) / k + strings[i];
+      this._ += round(arguments[i], k) + strings[i];
     }
   };
 }
@@ -32,7 +37,7 @@ function equalRound(digits) {
   if (!(d <= 15)) return equal;
   const k = 10 ** d;
   const r = function(value) {
-    return Math.round(value * k);
+    return round(value, k);
   };
   return function(x0, y0, x1, y1) {
     return r(x0) === r(x1) && r(y0) === r(y1);

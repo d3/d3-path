@@ -8,6 +8,13 @@ it("pathRound() defaults to three digits of precision", () => {
   assert.strictEqual(p + "", "M3.142,2.718");
 });
 
+it("pathRound preserves large finite coordinates when scaling would overflow", () => {
+  const p = pathRound(3);
+  p.moveTo(1e306, -1e306);
+  p.lineTo(1.2345, 0);
+  assert.strictEqual(p + "", "M1e+306,-1e+306L1.235,0");
+});
+
 it("pathRound(null) is equivalent to pathRound(0)", () => {
   const p = pathRound(null);
   p.moveTo(Math.PI, Math.E);
