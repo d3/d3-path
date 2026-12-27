@@ -57,6 +57,29 @@ it("path.bezierCurveTo(x1, y1, x, y) appends a C command", () => {
   assertPathEqual(p, "M150,50C100,50,0,24,200,100");
 });
 
+it("path.lineTo(x, y) starts an empty path with an M command", () => {
+  const p = path();
+  p.lineTo(100, 50);
+  assertPathEqual(p, "M100,50");
+  p.lineTo(200, 100);
+  p.closePath();
+  assertPathEqual(p, "M100,50L200,100Z");
+});
+
+it("path.quadraticCurveTo() starts an empty path at its control point", () => {
+  const p = path();
+  p.quadraticCurveTo(100, 50, 200, 100);
+  p.closePath();
+  assertPathEqual(p, "M100,50Q100,50,200,100Z");
+});
+
+it("path.bezierCurveTo() starts an empty path at its first control point", () => {
+  const p = path();
+  p.bezierCurveTo(100, 50, 0, 24, 200, 100);
+  p.closePath();
+  assertPathEqual(p, "M100,50C100,50,0,24,200,100Z");
+});
+
 it("path.arc(x, y, radius, startAngle, endAngle) throws an error if the radius is negative", () => {
   const p = path(); p.moveTo(150, 100);
   assert.throws(function() { p.arc(100, 100, -50, 0, Math.PI / 2); }, /negative radius/);
