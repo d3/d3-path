@@ -57,12 +57,15 @@ export class Path {
     }
   }
   lineTo(x, y) {
+    if (this._x1 === null) return this.moveTo(x, y);
     this._append`L${this._x1 = +x},${this._y1 = +y}`;
   }
   quadraticCurveTo(x1, y1, x, y) {
+    if (this._x1 === null) this.moveTo(x1 = +x1, y1 = +y1);
     this._append`Q${+x1},${+y1},${this._x1 = +x},${this._y1 = +y}`;
   }
   bezierCurveTo(x1, y1, x2, y2, x, y) {
+    if (this._x1 === null) this.moveTo(x1 = +x1, y1 = +y1);
     this._append`C${+x1},${+y1},${+x2},${+y2},${this._x1 = +x},${this._y1 = +y}`;
   }
   arcTo(x1, y1, x2, y2, r) {

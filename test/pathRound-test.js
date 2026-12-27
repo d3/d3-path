@@ -105,3 +105,9 @@ it("pathRound.rect(x, y, w, h) limits the precision", () => {
 function precision(str, precision) {
   return str.replace(/-?\d+\.\d+(e-?\d+)?/g, s => +parseFloat(s).toFixed(precision));
 }
+
+it("pathRound.quadraticCurveTo() rounds the implicit start as well as the curve", () => {
+  const p = pathRound(1);
+  p.quadraticCurveTo(1.23, 2.34, 3.45, 4.56);
+  assert.strictEqual(p + "", "M1.2,2.3Q1.2,2.3,3.5,4.6");
+});
